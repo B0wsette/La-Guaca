@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Guaca | Atelier Automobile</title>
+    
+    <!-- Stable Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js Core (Deferred for performance) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0C;
+        }
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        /* Custom scrollbar for luxury aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="text-gray-300 antialiased selection:bg-amber-500/30 selection:text-white" 
+      x-data="{ 
+          activeCategory: 'all', 
+          cartCount: 0, 
+          isCartOpen: false,
+          selectedPart: null,
+          parts: [
+              { id: 1, name: 'Forged Titanium Piston Set', category: 'engine', price: 1250, sku: 'LGA-FTP-09', stock: 3, desc: 'Ultra-lightweight high-compression piston forged from aerospace-grade titanium alloy.', tolerance: '±0.002mm' },
+              { id: 2, name: 'Billet Aluminum Cylinder Engine Block', category: 'engine', price: 3400, sku: 'LGA-BAC-12', stock: 2, desc: 'Precision CNC-machined monoblock cylinder sleeve optimized for heat dissipation.', tolerance: 'Perfect Circularity' },
+              { id: 3, name: '24V High-Output Stator Assembly', category: 'electrical', price: 890, sku: 'LGA-HOS-24', stock: 5, desc: 'Hand-wound copper core engineered for flawless electrical delivery under maximum mechanical loads.', tolerance: 'Zero Voltage Drop' },
+              { id: 4, name: 'Carbon-Ceramic Braking Discs', category: 'performance', price: 4200, sku: 'LGA-CCB-88', stock: 1, desc: 'Next-generation matrix composite thermal system providing fade-free stopping power.', tolerance: 'Up to 1200°C' },
+              { id: 5, name: 'Micro-Polished Mechanical Valves', category: 'engine', price: 650, sku: 'LGA-MPV-04', stock: 8, desc: 'Sodium-filled, diamond-like carbon (DLC) coated intake and exhaust systems.', tolerance: '±0.001mm' }
+          ]
+      }">
+
+    <!-- Top Premium Announcement Bar -->
+    <div class="border-b border-white/5 bg-[#0D0D11] py-2 text-center text-[10px] tracking-[0.25em] text-amber-400 uppercase">
+        Complimentary Global White-Glove Logistics & Custom Provenance Documentation
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 border-b border-white/5 bg-[#0A0A0C]/80 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+            <div class="flex items-center space-x-2">
+                <span class="font-serif text-2xl font-semibold tracking-[0.15em] text-white">LA GUACA</span>
+                <span class="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] tracking-wider text-amber-400 uppercase">Atelier</span>
+            </div>
+            
+            <nav class="hidden space-x-8 text-xs tracking-widest text-gray-400 uppercase md:flex">
+                <a href="#hero" class="transition hover:text-white">The Collection</a>
+                <a href="#catalog" class="transition hover:text-white">Component Atelier</a>
+                <a href="#provenance" class="transition hover:text-white">Engineering Philosophy</a>
+            </nav>
+
+            <div class="flex items-center space-x-6">
+                <!-- Shopping Bag Trigger -->
+                <button @click="isCartOpen = true" class="relative text-gray-400 transition hover:text-white cursor-pointer bg-transparent border-0">
+                    <i data-lucide="shopping-bag" class="h-5 w-5 stroke-[1.2]"></i>
+                    <span x-show="cartCount > 0" x-text="cartCount" class="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-black" x-transition></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section id="hero" class="relative overflow-hidden border-b border-white/5 py-24 lg:py-32">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#0D3E26_15%,transparent_50%)] opacity-30"></div>
+        <div class="mx-auto max-w-7xl px-6 relative z-10">
+            <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+                <div class="space-y-6 lg:col-span-6">
+                    <span class="text-xs font-medium tracking-[0.3em] text-amber-500 uppercase block">Automotive Haute Couture</span>
+                    <h1 class="font-serif text-4xl font-light tracking-tight text-white sm:text-6xl">
+                        Mechanical Artistry, <br>
+                        <span class="italic text-gray-400">Perfected.</span>
+                    </h1>
+                    <p class="max-w-md text-sm leading-relaxed text-gray-400 font-light">
+                        Elevating rugged internal combustion engineering into bespoke luxury artifacts. Discover engine blocks, cylinders, and electrical components machined to flawless tolerances.
+                    </p>
+                    <div class="pt-4">
+                        <a href="#catalog" class="group inline-flex items-center space-x-3 border border-white/20 bg-white/5 px-6 py-3 text-xs tracking-widest text-white uppercase transition hover:border-amber-400 hover:bg-amber-400/5">
+                            <span>Explore Mechanical Suite</span>
+                            <i data-lucide="arrow-right" class="h-4 w-4 stroke-[1.5] transition group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Abstract Blueprint Visual Component -->
+                <div class="relative lg:col-span-6 flex justify-center">
+                    <div class="relative h-80 w-80 sm:h-96 sm:w-96 rounded-full border border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent flex items-center justify-center p-8 backdrop-blur-sm">
+                        <div class="absolute inset-0 animate-[spin_120s_linear_infinite] rounded-full border border-dashed border-white/10 m-4"></div>
+                        <div class="absolute inset-0 animate-[spin_60s_linear_infinite_reverse] rounded-full border border-amber-500/10 m-12"></div>
+                        <!-- Tech Data Overlays -->
+                        <div class="text-center space-y-2 z-10">
+                            <i data-lucide="layers" class="mx-auto h-12 w-12 stroke-[1] text-amber-400/60"></i>
+                            <div class="font-serif text-xl tracking-wide text-white">Chamber Suite I</div>
+                            <div class="text-[10px] tracking-widest text-gray-500 font-mono">SPEC: 0.001 MICRON</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Component Catalog -->
+    <section id="catalog" class="mx-auto max-w-7xl px-6 py-20">
+        <div class="flex flex-col space-y-4 md:flex-row md:items-end md:justify-between md:space-y-0 border-b border-white/5 pb-8">
+            <div>
+                <span class="text-[10px] tracking-[0.3em] text-amber-500 uppercase font-mono">Curated Inventory</span>
+                <h2 class="font-serif text-3xl font-light tracking-wide text-white mt-1">The Engineering Atelier</h2>
+            </div>
+            
+            <!-- Dynamic Filters -->
+            <div class="flex flex-wrap gap-2 pt-4 md:pt-0">
+                <template x-for="cat in ['all', 'engine', 'electrical', 'performance']">
+                    <button 
+                        @click="activeCategory = cat"
+                        :class="activeCategory === cat ? 'border-amber-400 text-amber-400 bg-amber-400/5' : 'border-white/10 text-gray-400 hover:text-white hover:border-white/30'"
+                        class="border px-4 py-2 text-xs tracking-widest uppercase transition duration-300 font-light cursor-pointer bg-transparent"
+                        x-text="cat === 'all' ? 'All Artifacts' : cat">
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Product Matrix -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-12">
+            <template x-for="part in parts" :key="part.id">
+                <div 
+                    x-show="activeCategory === 'all' || part.category === activeCategory"
+                    class="group relative flex flex-col justify-between border border-white/5 bg-[#0D0D11] p-6 transition duration-300 hover:border-white/20">
+                    
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] font-mono tracking-widest text-gray-500">
+                            <span x-text="part.sku"></span>
+                            <span x-show="part.stock <= 2" class="text-amber-500 font-medium">RARE SPECIMEN</span>
+                        </div>
+                        
+                        <h3 class="font-serif text-xl font-light text-white tracking-wide mt-4 group-hover:text-amber-400 transition" x-text="part.name"></h3>
+                        <p class="text-xs text-gray-400 mt-2 font-light line-clamp-2" x-text="part.desc"></p>
+                        
+                        <!-- Technical Specs Matrix -->
+                        <div class="mt-6 space-y-1.5 border-t border-white/5 pt-4 text-[11px] font-mono">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Tolerance Spec</span>
+                                <span class="text-gray-300" x-text="part.tolerance"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Availability</span>
+                                <span class="text-gray-300" x-text="part.stock + ' Vault Units'"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex items-center justify-between pt-4 border-t border-white/5">
+                        <span class="font-serif text-lg text-white" x-text="'$' + part.price.toLocaleString()"></span>
+                        <button 
+                            @click="selectedPart = part"
+                            class="border border-white/10 px-4 py-2 text-[10px] tracking-widest text-white uppercase transition hover:bg-white hover:text-black cursor-pointer bg-transparent">
+                            Inspect Spec
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Engineering Philosophy Blueprint Banner -->
+    <section id="provenance" class="bg-[#0D0D11] border-y border-white/5 py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+        <div class="mx-auto max-w-3xl px-6 text-center relative z-10 space-y-6">
+            <span class="text-xs tracking-[0.4em] text-amber-500 font-mono uppercase block">Heritage & Metrology</span>
+            <h2 class="font-serif text-3xl font-light tracking-wide text-white">Every Component Holds a Signature.</h2>
+            <p class="text-sm leading-relaxed text-gray-400 font-light">
+                We believe that performance components shouldn't hide inside machine housings. They are industrial masterpieces. Every item curated by La Guaca Atelier undergoes micro-metrology scans, ultrasonic cleaning, and surfaces with signature certificates of verification.
+            </p>
+        </div>
+    </section>
+
+    <!-- Premium Drawer Slider: Micro-Inspection View -->
+    <div x-show="selectedPart" 
+         class="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+         style="display: none;"
+         x-show.important="selectedPart"
+         x-cloak>
+        
+        <div class="w-full max-w-md bg-[#0F0F12] p-8 border-l border-white/10 overflow-y-auto flex flex-col justify-between"
+             @click.away="selectedPart = null">
+            
+            <div>
+                <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                    <span class="text-[10px] tracking-widest font-mono text-amber-500 uppercase" x-text="selectedPart?.sku"></span>
+                    <button @click="selectedPart = null" class="text-gray-400 hover:text-white cursor-pointer bg-transparent border-0">
+                        <i data-lucide="x" class="h-5 w-5 stroke-[1.5]"></i>
+                    </button>
+                </div>
+
+                <h3 class="font-serif text-3xl font-light text-white tracking-wide mt-6" x-text="selectedPart?.name"></h3>
+                <div class="font-serif text-2xl text-amber-400 mt-2" x-text="'$' + selectedPart?.price.toLocaleString()"></div>
+                
+                <p class="text-sm text-gray-400 mt-6 font-light leading-relaxed" x-text="selectedPart?.desc"></p>
+                
+                <div class="mt-8 space-y-4">
+                    <h4 class="text-xs font-semibold tracking-widest text-white uppercase font-mono">Metrology Parameters</h4>
+                    <div class="bg-black/40 border border-white/5 p-4 rounded space-y-2 text-xs font-mono">
+                        <div class="flex justify-between"><span class="text-gray-500">Micro-Tolerance:</span><span class="text-gray-200" x-text="selectedPart?.tolerance"></span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Material Compound:</span><span class="text-gray-200">Signature Multi-Alloy</span></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Surface Finish:</span><span class="text-gray-200">Diamond Anodized</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5">
+                <button 
+                    @click="cartCount++; selectedPart = null; isCartOpen = true"
+                    class="w-full bg-amber-500 text-black py-4 text-xs font-semibold tracking-widest uppercase hover:bg-amber-400 transition cursor-pointer border-0">
+                    Allocate to Procurement Bag
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Procurement Bag Drawer -->
+    <div x-show="isCartOpen" 
+         class="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+         style="display: none;"
+         x-show.important="isCartOpen"
+         x-cloak>
+        
+        <div class="w-full max-w-md bg-[#0F0F12] p-8 border-l border-white/10 flex flex-col justify-between"
+             @click.away="isCartOpen = false">
+            
+            <div>
+                <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                    <h3 class="font-serif text-xl tracking-wide text-white">Your Procurement Allocation</h3>
+                    <button @click="isCartOpen = false" class="text-gray-400 hover:text-white cursor-pointer bg-transparent border-0">
+                        <i data-lucide="x" class="h-5 w-5 stroke-[1.5]"></i>
+                    </button>
+                </div>
+
+                <div class="mt-12 text-center space-y-4" x-show="cartCount === 0">
+                    <i data-lucide="box" class="mx-auto h-12 w-12 stroke-[1] text-gray-600"></i>
+                    <p class="text-xs text-gray-500 tracking-wider">No artifacts currently held in active allocation.</p>
+                </div>
+
+                <div class="mt-8 space-y-4" x-show="cartCount > 0">
+                    <div class="flex items-center justify-between border border-white/5 bg-black/30 p-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-medium text-white">Selected Architectural Component(s)</div>
+                            <div class="text-[10px] font-mono text-gray-500" x-text="'Quantity: ' + cartCount"></div>
+                        </div>
+                        <button @click="cartCount = 0" class="text-[10px] text-red-400 font-mono underline cursor-pointer bg-transparent border-0">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 border-t border-white/5 pt-6" x-show="cartCount > 0">
+                <div class="flex justify-between text-xs tracking-wider">
+                    <span class="text-gray-500">Logistics Brokerage:</span>
+                    <span class="text-emerald-400 uppercase font-mono">Complimentary</span>
+                </div>
+                <button 
+                    @click="alert('Secure Checkout Pipeline Established. Commission Initiated.')"
+                    class="w-full border border-amber-400/30 bg-amber-400/10 text-amber-400 py-4 text-xs font-semibold tracking-widest uppercase hover:bg-amber-400 hover:text-black transition cursor-pointer">
+                    Proceed to Vault Handshake
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury Tailored Footer -->
+    <footer class="border-t border-white/5 bg-[#070709] py-12 text-center text-[11px] tracking-widest text-gray-600 uppercase">
+        <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>&copy; 2026 La Guaca Atelier. All Engineering Concepts Reserved.</div>
+            <div class="flex space-x-6 text-gray-500 font-light">
+                <a href="#" class="hover:text-amber-400 transition">Metrology Specs</a>
+                <a href="#" class="hover:text-amber-400 transition">Private Ledger</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        // Run icon creation once DOM is loaded to ensure lucide script is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
